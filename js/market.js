@@ -1,9 +1,9 @@
 /**
- * ============================================================================
- * AI Smart Agriculture Assistant - Farm Marketplace Controller
- * Complete Marketplace with Produce Catalog, Categories, Sorting,
- * Add to Cart Drawer, Order Checkout, and Farmer Selling.
- * ============================================================================
+- ============================================================================
+- AI Smart Agriculture Assistant - Farm Marketplace Controller
+- Complete Marketplace with Produce Catalog, Categories, Sorting,
+- Add to Cart Drawer, Order Checkout, and Farmer Selling.
+- ============================================================================
  */
 
 const Market = {
@@ -229,7 +229,7 @@ const Market = {
   /** Pull the latest status into this buyer's own order list; retry unsent orders. */
   async syncMine(force = false) {
     const u = window.Auth?.currentUser;
-    if (!this.isBuyerSignedIn() || !u || !window.AgriAPI || !AgriAPI.token()) return;
+    if (!u || !window.AgriAPI || !AgriAPI.token()) return;
     if (this._syncing || (!force && Date.now() - (this._lastSync || 0) < 15000)) return;
     this._syncing = true;
     try {
@@ -277,16 +277,11 @@ const Market = {
     }
   },
 
-  /* ---------- Strict Login & User-Scoped Cart Management ---------- */
+  /* ---------- User-Scoped Cart Management ---------- */
   isBuyerSignedIn() {
     const u = window.Auth?.currentUser;
-    if (!u || !u.email) return false;
-    const authTok = window.Auth?.token;
-    const apiTok = (window.AgriAPI && typeof window.AgriAPI.token === 'function') ? window.AgriAPI.token() : null;
-    if (window.AgriAPI && typeof window.AgriAPI.token === 'function') {
-      return !!(apiTok || authTok === 'local' || authTok === 'offline');
-    }
-    return !!authTok;
+    const t = window.Auth?.token;
+    return !!(u && u.email && t);
   },
 
   getCartKey() {
@@ -641,7 +636,7 @@ const Market = {
   },
 
   _doCheckout(delivery) {
-    if (!this.need({ checkoutCart: 1 })) return;
+    if (!this.isBuyerSignedIn()) { this.need({ checkoutCart: 1 }); return; }
     const cart = this.getCart();
     if (cart.length === 0) return;
 
@@ -750,21 +745,14 @@ const Market = {
   need(action) {
     if (this.isBuyerSignedIn()) return true;
     this.pending = action;
-    const msg = 'Kharidne ke liye pehle apne account mein login karein!';
+    const msg = 'Please sign in first to buy or place an order.';
     if (window.App?.toast) App.toast(msg, 'error');
-    else alert(msg);
-    const m = document.getElementById('mkModal');
-    if (m) m.style.display = 'none';
+    const m = document.getElementById('mkModal'); if (m) m.style.display = 'none';
     if (window.Auth?.showModal) {
       Auth.showModal('login');
       if (typeof Auth.showFormError === 'function') {
         Auth.showFormError('authLoginErr', msg);
       }
-    } else if (window.Auth?.open) {
-      Auth.open('login');
-    } else {
-      const loginBtn = document.querySelector('#authHeaderBtn, [onclick*="Auth.showModal"], [data-auth="login"], #loginBtn');
-      if (loginBtn) loginBtn.click();
     }
     return false;
   },
@@ -1207,7 +1195,6 @@ const Market = {
     const placeBtn = document.getElementById('mkPlace');
     if (placeBtn) {
       placeBtn.onclick = () => {
-        if (!this.need({ buy: l.id })) return;
         const n = Math.floor(+q.value);
         if (!(n >= 1 && n <= l.qty)) {
           if (window.App?.toast) App.toast(`Enter a valid quantity (1 to ${l.qty} kg).`, 'error');
@@ -1220,7 +1207,7 @@ const Market = {
 
   openPaymentStep(l, n) {
     const isCart = !!l.isCart;
-    if (!this.need(isCart ? { checkoutCart: 1 } : { buy: l.id })) return;
+    if (!this.isBuyerSignedIn()) { this.need(isCart ? { checkoutCart: 1 } : { buy: l.id }); return; }
     if (this._qrTimer) { clearInterval(this._qrTimer); this._qrTimer = null; }
 
     const total = isCart ? l.price : n * l.price;
@@ -1657,8 +1644,6 @@ const Market = {
   processInstantPayment(l, n, method, payRef, skipFirstStep = false) {
     if (this._qrTimer) { clearInterval(this._qrTimer); this._qrTimer = null; }
     const isCart = !!l.isCart;
-    if (!this.need(isCart ? { checkoutCart: 1 } : { buy: l.id })) return;
-
     const total = isCart ? l.price : n * l.price;
     const qtyText = isCart ? `${l.cartItems.length} item${l.cartItems.length > 1 ? 's' : ''} · ${l.totalKg} kg` : `${n} kg`;
     const e = this.esc;
@@ -1735,7 +1720,7 @@ const Market = {
         return;
       }
 
-      if (!this.need(isCart ? { checkoutCart: 1 } : { buy: l.id })) return;
+      if (!this.isBuyerSignedIn()) { this.need(isCart ? { checkoutCart: 1 } : { buy: l.id }); return; }
       const all = this.load();
       const u = window.Auth.currentUser;
       const nowIso = new Date().toISOString();
@@ -2069,7 +2054,6 @@ const Market = {
     const goBtn = document.getElementById('sGo');
     if (goBtn) {
       goBtn.onclick = () => {
-        if (!this.need({ sell: 1 })) return;
         const g = id => (document.getElementById(id)?.value || '').trim();
         const crop = g('sCrop'), qty = +g('sQty'), price = +g('sPrice');
         const moq = Math.max(1, Math.min(qty || 1, Math.floor(+g('sMoq') || 1)));
