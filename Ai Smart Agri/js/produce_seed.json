@@ -1,0 +1,752 @@
+[
+ {
+  "crop": "Potato (आलू)",
+  "cat": "Vegetable",
+  "qty": 1200,
+  "price": 18,
+  "loc": "Agra, UP",
+  "seller": "Kumar Agro Farms",
+  "icon": "🥔",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Tomato (टमाटर)",
+  "cat": "Vegetable",
+  "qty": 600,
+  "price": 24,
+  "loc": "Nashik, Maharashtra",
+  "seller": "Sunrise Growers",
+  "icon": "🍅",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Onion (प्याज)",
+  "cat": "Vegetable",
+  "qty": 1500,
+  "price": 22,
+  "loc": "Lasalgaon, Maharashtra",
+  "seller": "Onion Union",
+  "icon": "🧅",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Garlic (लहसुन)",
+  "cat": "Vegetable",
+  "qty": 300,
+  "price": 140,
+  "loc": "Mandsaur, MP",
+  "seller": "Malwa Spices & Veg",
+  "icon": "🧄",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Ginger (अदरक)",
+  "cat": "Vegetable",
+  "qty": 250,
+  "price": 120,
+  "loc": "Wayanad, Kerala",
+  "seller": "Kerala Green Farms",
+  "icon": "🫚",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Cauliflower (फूलगोभी)",
+  "cat": "Vegetable",
+  "qty": 400,
+  "price": 28,
+  "loc": "Sonipat, Haryana",
+  "seller": "Green Leaf Farm",
+  "icon": "🥦",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Cabbage (पत्तागोभी)",
+  "cat": "Vegetable",
+  "qty": 450,
+  "price": 20,
+  "loc": "Pune, Maharashtra",
+  "seller": "Sahyadri Agri",
+  "icon": "🥬",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Broccoli (ब्रोकोली)",
+  "cat": "Vegetable",
+  "qty": 200,
+  "price": 65,
+  "loc": "Ooty, Tamil Nadu",
+  "seller": "Nilgiri Greens",
+  "icon": "🥦",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Spinach / Palak (पालक)",
+  "cat": "Vegetable",
+  "qty": 250,
+  "price": 25,
+  "loc": "Delhi NCR Farms",
+  "seller": "Yamuna Basin Agro",
+  "icon": "🥬",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Ladyfinger / Bhindi (भिंडी)",
+  "cat": "Vegetable",
+  "qty": 350,
+  "price": 35,
+  "loc": "Surat, Gujarat",
+  "seller": "Tapi Fresh",
+  "icon": "🥬",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Brinjal / Baingan (बैंगन)",
+  "cat": "Vegetable",
+  "qty": 400,
+  "price": 22,
+  "loc": "Varanasi, UP",
+  "seller": "Ganga Growers",
+  "icon": "🍆",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Green Peas / Matar (मटर)",
+  "cat": "Vegetable",
+  "qty": 500,
+  "price": 45,
+  "loc": "Jabalpur, MP",
+  "seller": "Narmada Veg Union",
+  "icon": "🫛",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Carrot (गाजर)",
+  "cat": "Vegetable",
+  "qty": 450,
+  "price": 28,
+  "loc": "Ooty, Tamil Nadu",
+  "seller": "Nilgiri Fresh",
+  "icon": "🥕",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Radish / Mooli (मूली)",
+  "cat": "Vegetable",
+  "qty": 500,
+  "price": 16,
+  "loc": "Sonipat, Haryana",
+  "seller": "Kisan Brothers",
+  "icon": "🥕",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Capsicum / Shimla Mirch (शिमला मिर्च)",
+  "cat": "Vegetable",
+  "qty": 250,
+  "price": 50,
+  "loc": "Solan, HP",
+  "seller": "Himalayan Polyhouse",
+  "icon": "🫑",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Green Chilli (हरी मिर्च)",
+  "cat": "Vegetable",
+  "qty": 200,
+  "price": 55,
+  "loc": "Guntur, Andhra Pradesh",
+  "seller": "Spicy Fields",
+  "icon": "🌶️",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Bottle Gourd / Lauki (लौकी)",
+  "cat": "Vegetable",
+  "qty": 400,
+  "price": 18,
+  "loc": "Meerut, UP",
+  "seller": "Choudhary Farms",
+  "icon": "🥒",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Bitter Gourd / Karela (करेला)",
+  "cat": "Vegetable",
+  "qty": 250,
+  "price": 32,
+  "loc": "Jaipur, Rajasthan",
+  "seller": "Jaipur Organic",
+  "icon": "🥒",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Ridge Gourd / Torai (तोरई)",
+  "cat": "Vegetable",
+  "qty": 250,
+  "price": 28,
+  "loc": "Nagpur, Maharashtra",
+  "seller": "Vidarbha Veggies",
+  "icon": "🥒",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Pumpkin / Kaddu (कद्दू)",
+  "cat": "Vegetable",
+  "qty": 600,
+  "price": 15,
+  "loc": "Bareilly, UP",
+  "seller": "Rohilkhand Farms",
+  "icon": "🎃",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Cucumber / Kheera (खीरा)",
+  "cat": "Vegetable",
+  "qty": 500,
+  "price": 20,
+  "loc": "Alwar, Rajasthan",
+  "seller": "Matsya Fresh",
+  "icon": "🥒",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Beetroot / Chukandar (चुकंदर)",
+  "cat": "Vegetable",
+  "qty": 350,
+  "price": 30,
+  "loc": "Nilgiris, Tamil Nadu",
+  "seller": "Blue Hill Agro",
+  "icon": "🥔",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Fenugreek / Methi (मेथी पत्ता)",
+  "cat": "Vegetable",
+  "qty": 300,
+  "price": 35,
+  "loc": "Nagaur, Rajasthan",
+  "seller": "Marwar Methi",
+  "icon": "🌿",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Coriander Leaves (हरा धनिया)",
+  "cat": "Vegetable",
+  "qty": 200,
+  "price": 40,
+  "loc": "Kota, Rajasthan",
+  "seller": "Hadoti Fresh",
+  "icon": "🌿",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Apple / Seb (कश्मीरी सेब)",
+  "cat": "Fruit",
+  "qty": 350,
+  "price": 120,
+  "loc": "Shopian, J&K",
+  "seller": "Valley Fresh Orchards",
+  "icon": "🍎",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Banana / Kela (रोबस्टा केला)",
+  "cat": "Fruit",
+  "qty": 800,
+  "price": 35,
+  "loc": "Jalgaon, Maharashtra",
+  "seller": "Tapti Banana Co.",
+  "icon": "🍌",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Mango / Aam (दशहरी आम)",
+  "cat": "Fruit",
+  "qty": 450,
+  "price": 85,
+  "loc": "Lucknow, UP",
+  "seller": "Malihabad Orchards",
+  "icon": "🥭",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Mango / Aam (अल्फांसो आम)",
+  "cat": "Fruit",
+  "qty": 300,
+  "price": 180,
+  "loc": "Ratnagiri, Maharashtra",
+  "seller": "Konkan King",
+  "icon": "🥭",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Kinnow Orange (किन्नू)",
+  "cat": "Fruit",
+  "qty": 500,
+  "price": 45,
+  "loc": "Hisar, Haryana",
+  "seller": "Orchard Co-op",
+  "icon": "🍊",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Nagpur Orange (संतरा)",
+  "cat": "Fruit",
+  "qty": 500,
+  "price": 55,
+  "loc": "Nagpur, Maharashtra",
+  "seller": "Orange City Union",
+  "icon": "🍊",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Sweet Lime / Mosambi (मौसमी)",
+  "cat": "Fruit",
+  "qty": 450,
+  "price": 48,
+  "loc": "Nanded, Maharashtra",
+  "seller": "Marathwada Citrus",
+  "icon": "🍊",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Guava / Amrood (अमरूद)",
+  "cat": "Fruit",
+  "qty": 400,
+  "price": 40,
+  "loc": "Prayagraj (Allahabad), UP",
+  "seller": "Sangam Orchards",
+  "icon": "🍏",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Pomegranate / Anaar (अनार)",
+  "cat": "Fruit",
+  "qty": 350,
+  "price": 110,
+  "loc": "Solapur, Maharashtra",
+  "seller": "Bhagwa Pomegranate Co.",
+  "icon": "🍎",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Papaya / Papita (पपीता)",
+  "cat": "Fruit",
+  "qty": 600,
+  "price": 25,
+  "loc": "Barwani, MP",
+  "seller": "Narmada Valley Fruit",
+  "icon": "🍈",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Grapes / Angoor (अंगूर)",
+  "cat": "Fruit",
+  "qty": 400,
+  "price": 75,
+  "loc": "Nashik, Maharashtra",
+  "seller": "Grape Capital Growers",
+  "icon": "🍇",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Watermelon / Tarbooz (तरबूज)",
+  "cat": "Fruit",
+  "qty": 1200,
+  "price": 16,
+  "loc": "Bidar, Karnataka",
+  "seller": "Deccan Melons",
+  "icon": "🍉",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Muskmelon / Kharbooja (खरबूजा)",
+  "cat": "Fruit",
+  "qty": 700,
+  "price": 28,
+  "loc": "Tonk, Rajasthan",
+  "seller": "Thar Melons",
+  "icon": "🍈",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Pineapple / Ananas (अनानास)",
+  "cat": "Fruit",
+  "qty": 350,
+  "price": 42,
+  "loc": "Siliguri, West Bengal",
+  "seller": "Dooars Pineapples",
+  "icon": "🍍",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Lemon / Nimbu (नींबू)",
+  "cat": "Fruit",
+  "qty": 250,
+  "price": 65,
+  "loc": "Nellore, Andhra Pradesh",
+  "seller": "Coastal Citrus",
+  "icon": "🍋",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Strawberry (स्ट्रॉबेरी)",
+  "cat": "Fruit",
+  "qty": 150,
+  "price": 180,
+  "loc": "Mahabaleshwar, Maharashtra",
+  "seller": "Hill Berry Farms",
+  "icon": "🍓",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Litchi (शाही लीची)",
+  "cat": "Fruit",
+  "qty": 200,
+  "price": 130,
+  "loc": "Muzaffarpur, Bihar",
+  "seller": "Shahi Litchi Growers",
+  "icon": "🍒",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Fresh Coconut / Nariyal (नारियल)",
+  "cat": "Fruit",
+  "qty": 800,
+  "price": 35,
+  "loc": "Kozhikode, Kerala",
+  "seller": "Malabar Palms",
+  "icon": "🥥",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Basmati Rice (बासमती चावल)",
+  "cat": "Cereal",
+  "qty": 800,
+  "price": 62,
+  "loc": "Karnal, Haryana",
+  "seller": "GreenHorizon Farm",
+  "icon": "🍚",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Sona Masoori Rice / Chawal (सोना मसूरी चावल)",
+  "cat": "Cereal",
+  "qty": 900,
+  "price": 54,
+  "loc": "Raichur, Karnataka",
+  "seller": "Tungabhadra Rice Mills",
+  "icon": "🍚",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Wheat - Sharbati (गेहूं शरबती)",
+  "cat": "Cereal",
+  "qty": 1500,
+  "price": 32,
+  "loc": "Sehore, MP",
+  "seller": "Narmada Grains",
+  "icon": "🌾",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Wheat - Durum (मालव गेहूं)",
+  "cat": "Cereal",
+  "qty": 1200,
+  "price": 28,
+  "loc": "Khandwa, MP",
+  "seller": "Malwa Durum Co.",
+  "icon": "🌾",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Maize / Corn (मक्का)",
+  "cat": "Cereal",
+  "qty": 1000,
+  "price": 22,
+  "loc": "Davangere, Karnataka",
+  "seller": "Tungabhadra Farms",
+  "icon": "🌽",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Pearl Millet / Bajra (बाजरा)",
+  "cat": "Cereal",
+  "qty": 800,
+  "price": 26,
+  "loc": "Jodhpur, Rajasthan",
+  "seller": "Marwar Millets",
+  "icon": "🌾",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Sorghum / Jowar (ज्वार)",
+  "cat": "Cereal",
+  "qty": 750,
+  "price": 34,
+  "loc": "Solapur, Maharashtra",
+  "seller": "Deccan Jowar Co.",
+  "icon": "🌾",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Finger Millet / Ragi (रागी)",
+  "cat": "Cereal",
+  "qty": 600,
+  "price": 38,
+  "loc": "Mandya, Karnataka",
+  "seller": "Cauvery Nutri-Grains",
+  "icon": "🌾",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Barley / Jau (जौ)",
+  "cat": "Cereal",
+  "qty": 650,
+  "price": 24,
+  "loc": "Hisar, Haryana",
+  "seller": "Haryana Barley Group",
+  "icon": "🌾",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Oats / Jai (जई)",
+  "cat": "Cereal",
+  "qty": 450,
+  "price": 45,
+  "loc": "Rohtak, Haryana",
+  "seller": "Golden Oat Farms",
+  "icon": "🌾",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Chickpea / Chana (चना)",
+  "cat": "Pulses",
+  "qty": 600,
+  "price": 74,
+  "loc": "Indore, MP",
+  "seller": "Malwa Pulses",
+  "icon": "🫘",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Kabuli Chana (काबुली चना)",
+  "cat": "Pulses",
+  "qty": 450,
+  "price": 115,
+  "loc": "Indore, MP",
+  "seller": "Crown Legumes",
+  "icon": "🫘",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Moong Dal (मूंग दाल)",
+  "cat": "Pulses",
+  "qty": 450,
+  "price": 98,
+  "loc": "Jaipur, Rajasthan",
+  "seller": "Thar Pulses",
+  "icon": "🫘",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Arhar / Toor Dal (अरहर दाल)",
+  "cat": "Pulses",
+  "qty": 550,
+  "price": 105,
+  "loc": "Latur, Maharashtra",
+  "seller": "Latur Dal Farms",
+  "icon": "🫘",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Urad Dal (उड़द दाल)",
+  "cat": "Pulses",
+  "qty": 400,
+  "price": 110,
+  "loc": "Guntur, Andhra Pradesh",
+  "seller": "Krishna Pulses",
+  "icon": "🫘",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Masoor Dal (मसूर दाल)",
+  "cat": "Pulses",
+  "qty": 350,
+  "price": 82,
+  "loc": "Vidisha, MP",
+  "seller": "Vidisha Growers",
+  "icon": "🫘",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Rajma / Kidney Beans (राजमा)",
+  "cat": "Pulses",
+  "qty": 350,
+  "price": 135,
+  "loc": "Jammu, J&K",
+  "seller": "Jammu Hill Pulses",
+  "icon": "🫘",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Lobia / Cowpea (लोबिया)",
+  "cat": "Pulses",
+  "qty": 350,
+  "price": 75,
+  "loc": "Fatehabad, Haryana",
+  "seller": "Kisan Union",
+  "icon": "🫘",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Soybean (सोयाबीन)",
+  "cat": "Pulses",
+  "qty": 1000,
+  "price": 48,
+  "loc": "Ujjain, MP",
+  "seller": "Malwa Soya Group",
+  "icon": "🫘",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Turmeric / Haldi (हल्दी)",
+  "cat": "Spices",
+  "qty": 300,
+  "price": 135,
+  "loc": "Erode, Tamil Nadu",
+  "seller": "Spice Route Farms",
+  "icon": "🌶️",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Coriander Seeds / Dhania (धनिया बीज)",
+  "cat": "Spices",
+  "qty": 350,
+  "price": 95,
+  "loc": "Kota, Rajasthan",
+  "seller": "Hadoti Spices",
+  "icon": "🌿",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Cumin / Jeera (जीरा)",
+  "cat": "Spices",
+  "qty": 250,
+  "price": 260,
+  "loc": "Unjha, Gujarat",
+  "seller": "Unjha Spice Co.",
+  "icon": "🌿",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Black Pepper / Kali Mirch (काली मिर्च)",
+  "cat": "Spices",
+  "qty": 150,
+  "price": 490,
+  "loc": "Idukki, Kerala",
+  "seller": "Highland Spices",
+  "icon": "🌶️",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Cardamom / Elaichi (हरी इलायची)",
+  "cat": "Spices",
+  "qty": 50,
+  "price": 1850,
+  "loc": "Munnar, Kerala",
+  "seller": "Cardamom Hills Agro",
+  "icon": "🌿",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Fennel Seeds / Saunf (सौंफ)",
+  "cat": "Spices",
+  "qty": 250,
+  "price": 160,
+  "loc": "Patan, Gujarat",
+  "seller": "Gujarat Herbals",
+  "icon": "🌿",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Fenugreek Seeds / Methi Dana (मेथी दाना)",
+  "cat": "Spices",
+  "qty": 350,
+  "price": 85,
+  "loc": "Nagaur, Rajasthan",
+  "seller": "Marwar Spices",
+  "icon": "🌿",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Cloves / Laung (लौंग)",
+  "cat": "Spices",
+  "qty": 80,
+  "price": 820,
+  "loc": "Kanyakumari, Tamil Nadu",
+  "seller": "Cape Spices",
+  "icon": "🌿",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Mustard Seed / Sarson (सरसों)",
+  "cat": "Oilseeds",
+  "qty": 800,
+  "price": 58,
+  "loc": "Alwar, Rajasthan",
+  "seller": "Sarson Kisan Group",
+  "icon": "🌻",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Groundnut / Mungfali (मूंगफली)",
+  "cat": "Oilseeds",
+  "qty": 750,
+  "price": 72,
+  "loc": "Junagadh, Gujarat",
+  "seller": "Saurashtra Nuts",
+  "icon": "🥜",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Sunflower Seed (सूरजमुखी)",
+  "cat": "Oilseeds",
+  "qty": 550,
+  "price": 66,
+  "loc": "Bellary, Karnataka",
+  "seller": "Sun Valley Farm",
+  "icon": "🌻",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Sesame Seed / Til (तिल)",
+  "cat": "Oilseeds",
+  "qty": 350,
+  "price": 145,
+  "loc": "Amreli, Gujarat",
+  "seller": "Gir Sesame Union",
+  "icon": "🌻",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Sugarcane / Ganna (गन्ना)",
+  "cat": "Commercial",
+  "qty": 3000,
+  "price": 4,
+  "loc": "Kolhapur, Maharashtra",
+  "seller": "Panchganga Sugar Agro",
+  "icon": "🎋",
+  "note": "Farm fresh certified harvest"
+ },
+ {
+  "crop": "Cotton / Kapas (कपास)",
+  "cat": "Commercial",
+  "qty": 1000,
+  "price": 78,
+  "loc": "Rajkot, Gujarat",
+  "seller": "Saurashtra Cotton Union",
+  "icon": "☁️",
+  "note": "Farm fresh certified harvest"
+ }
+]
