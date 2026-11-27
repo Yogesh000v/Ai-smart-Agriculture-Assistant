@@ -10,10 +10,12 @@ import secrets
 import sqlite3
 import urllib.request
 import urllib.error
+import urllib.parse
 from datetime import datetime, timedelta, timezone
 from typing import List, Optional
 
 from fastapi import FastAPI, HTTPException, Request, Depends
+from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from dotenv import load_dotenv
@@ -1327,17 +1329,14 @@ def admin_geocode(q: str, a=Depends(current_admin)):
     if not query or not GEOAPIFY_API_KEY:
         return {"ok": False}
     try:
-        r = requests.get(
-            "https://api.geoapify.com/v1/geocode/search",
-            params={"text": query, "filter": "countrycode:in", "limit": 1, "apiKey": GEOAPIFY_API_KEY},
-            timeout=6,
-        )
-        if r.ok:
-            feats = r.json().get("features") or []
-            if feats:
-                coords = (feats[0].get("geometry") or {}).get("coordinates") or []
-                if len(coords) >= 2:
-                    return {"ok": True, "lng": float(coords[0]), "lat": float(coords[1])}
+        qs = urllib.parse.urlencode({"text": query, "filter": "countrycode:in", "limit": 1, "apiKey": GEOAPIFY_API_KEY})
+        with urllib.request.urlopen(f"https://api.geoapify.com/v1/geocode/search?{qs}", timeout=6) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        feats = data.get("features") or []
+        if feats:
+            coords = (feats[0].get("geometry") or {}).get("coordinates") or []
+            if len(coords) >= 2:
+                return {"ok": True, "lng": float(coords[0]), "lat": float(coords[1])}
     except Exception:
         pass
     return {"ok": False}
@@ -1348,17 +1347,14 @@ def geo_reverse(lat: float, lon: float):
     if not GEOAPIFY_API_KEY:
         return {"ok": False, "city": "", "state": "", "label": ""}
     try:
-        r = requests.get(
-            "https://api.geoapify.com/v1/geocode/reverse",
-            params={"lat": lat, "lon": lon, "apiKey": GEOAPIFY_API_KEY},
-            timeout=6,
-        )
-        if r.ok:
-            props = ((r.json().get("features") or [{}])[0]).get("properties") or {}
-            city = props.get("city") or props.get("town") or props.get("county") or props.get("state_district") or ""
-            state = props.get("state") or ""
-            label = ", ".join([x for x in (city, state) if x])
-            return {"ok": bool(label), "city": city, "state": state, "label": label}
+        qs = urllib.parse.urlencode({"lat": lat, "lon": lon, "apiKey": GEOAPIFY_API_KEY})
+        with urllib.request.urlopen(f"https://api.geoapify.com/v1/geocode/reverse?{qs}", timeout=6) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        props = ((data.get("features") or [{}])[0]).get("properties") or {}
+        city = props.get("city") or props.get("town") or props.get("county") or props.get("state_district") or ""
+        state = props.get("state") or ""
+        label = ", ".join([x for x in (city, state) if x])
+        return {"ok": bool(label), "city": city, "state": state, "label": label}
     except Exception:
         pass
     return {"ok": False, "city": "", "state": "", "label": ""}
