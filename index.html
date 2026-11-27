@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>AI Smart Agriculture Assistant - Full-Stack Precision Farming</title>
+  
+  <!-- Inter & Mono Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css?v=48">
+
+  <!-- Chart.js for real-time telemetry graphs -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="css/extras.css?v=49">
+
+  <!-- Leaflet map (delivery tracking) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+  
+  <style>
+    /* Eliminate 2-frame compositor blink on tab switch & card repaints */
+    .tab-pane,
+    .tab-pane.active,
+    .card,
+    .section-banner {
+      animation: none !important;
+      transition: none !important;
+    }
+    .gauge-card,
+    .valve-card,
+    .mk-card {
+      animation: none !important;
+    }
+    .tab-pane.active {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    .app-header,
+    .nav-tabs-wrapper,
+    .main-content {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Application Header -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand">
+        <div class="brand-icon"><img src="assets/brand-logo.jpg" alt="AI Smart Agriculture" onerror="this.style.display='none';this.parentElement.textContent='🌱';"></div>
+        <div class="brand-text">
+          <h1><span data-i18n="brand_title">AI Smart Agriculture</span> <span class="badge-ai" data-i18n="brand_badge">Precision Farming</span></h1>
+          <p>Smart sensing · AI crop advice · Automated irrigation · Farm marketplace</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <!-- Live System Connection Pill -->
+        <div class="status-pill" id="systemStatusPill">
+          <div class="status-dot" id="statusDot"></div>
+          <span id="statusText" data-i18n="status_connecting">Connecting Services...</span>
+        </div>
+
+        <!-- Top Header Animated Order Notification Pill -->
+        <button class="hdr-notif-pill" id="headerOrderNotifBtn" type="button" style="display:none;" title="Click to open My Orders & Sales" onclick="window.App?.switchTab('tab-orders')">
+          <span class="hdr-bell">🔔</span>
+          <span data-i18n="hdr_orders">Orders</span>
+          <span class="nav-notif-badge" id="hdrOrdersBadge">0</span>
+        </button>
+
+        <!-- User Authentication & Profile Widget -->
+        <div id="authHeaderWidget">
+          <button class="auth-cta-btn" id="openAuthModalBtn" type="button">
+            <span class="auth-cta-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </span>
+            <span class="auth-cta-label" data-i18n="auth_signin">Sign In</span>
+            <span class="auth-cta-chip" data-i18n="auth_register">Register</span>
+          </button>
+        </div>
+
+        <!-- Theme Toggle Button -->
+        <button class="theme-toggle-btn" id="themeToggleBtn" title="Toggle Dark/Light Mode">☀️</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="nav-tabs-wrapper">
+    <div class="nav-tabs">
+      <button class="nav-tab-btn active" data-tab="tab-telemetry">
+        <img class="nav-tab-ico" src="assets/nav-iot.jpg" alt="IoT"> Farm IoT Cockpit
+      </button>
+      <button class="nav-tab-btn" data-tab="tab-crop">
+        <img class="nav-tab-ico" src="assets/nav-crop.jpg" alt="Crop"> AI Crop Recommender
+      </button>
+      <button class="nav-tab-btn" data-tab="tab-disease">
+        <img class="nav-tab-ico" src="assets/nav-disease.jpg" alt="Disease"> AI Disease Diagnostic Lab
+      </button>
+      <button class="nav-tab-btn" data-tab="tab-irrigation">
+        <img class="nav-tab-ico" src="assets/nav-irrigation.jpg" alt="Irrigation"> Smart Irrigation & Weather <span class="nav-notif-badge nav-notif-blue" id="navIrrigationBadge" style="display:none;">0</span>
+      </button>
+      <button class="nav-tab-btn" data-tab="tab-market">
+        <img class="nav-tab-ico" src="assets/nav-market.jpg" alt="Market"> Marketplace <span class="nav-notif-badge nav-notif-green" id="navMarketBadge" style="display:none;">0</span>
+      </button>
+      <button class="nav-tab-btn" data-tab="tab-orders" id="navBtnOrders" style="display:none;">
+        <img class="nav-tab-ico" src="assets/nav-orders.jpg" alt="Orders"> My Orders &amp; Sales <span class="nav-notif-badge" id="navOrdersBadge" style="display:none;">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Application Body -->
+  <main class="main-content">
+
+    <!-- ==============================================================
+         TAB 1: Farm IoT Telemetry & Real-Time Cockpit
+         ============================================================== -->
+    <section class="tab-pane active" id="tab-telemetry">
+      <div class="section-banner">
+        <div class="banner-text">
+          <h2>Live Farm Telemetry & Edge Sensor Stream</h2>
+          <p data-i18n="tel_p">Real-time micro-climate monitoring streamed from your field sensors.</p>
+        </div>
+        <div class="banner-actions">
+          <button class="btn btn-secondary btn-sm" id="injectTelemetryBtn" data-i18n="tel_refresh">
+            ⚡ Refresh Sensor Reading
+          </button>
+        </div>
+      </div>
+
+      <!-- Real-Time Metric Gauges -->
+      <div class="grid-gauges">
+        <!-- 1. Soil Moisture -->
+        <div class="gauge-card moist">
+          <div class="gauge-header">
+            <span data-i18n="g_moist">Soil Moisture (VWC)</span>
+            <span>💧</span>
+          </div>
+          <div class="gauge-value-wrap">
+            <span class="gauge-value" id="valMoisture">33.4</span>
+            <span class="gauge-unit">%</span>
+          </div>
+          <div class="gauge-status-bar">
+            <div class="gauge-progress" id="barMoisture" style="width: 33.4%;"></div>
+          </div>
+          <div class="gauge-footer" id="statusMoisture">
+            <span data-i18n="g_moist_th">Threshold: 32%</span>
+            <span data-i18n="g_moist_tg">Target: 60%</span>
+          </div>
+        </div>
+
+        <!-- 2. Ambient Air Temp -->
+        <div class="gauge-card temp">
+          <div class="gauge-header">
+            <span data-i18n="g_temp">Ambient Air Temp</span>
+            <span>🌡️</span>
+          </div>
+          <div class="gauge-value-wrap">
+            <span class="gauge-value" id="valTemp">28.5</span>
+            <span class="gauge-unit">°C</span>
+          </div>
+          <div class="gauge-status-bar">
+            <div class="gauge-progress" id="barTemp" style="width: 57%; background:#f97316;"></div>
+          </div>
+          <div class="gauge-footer">
+            <span><span data-i18n="g_soil_temp">Soil Temp:</span> <strong id="valSoilTemp">24.2</strong>°C</span>
+            <span data-i18n="g_temp_opt">Optimal: 22-30°C</span>
+          </div>
+        </div>
+
+        <!-- 3. Air Humidity -->
+        <div class="gauge-card moist">
+          <div class="gauge-header">
+            <span data-i18n="g_hum">Relative Air Humidity</span>
+            <span>💨</span>
+          </div>
+          <div class="gauge-value-wrap">
+            <span class="gauge-value" id="valHumidity">57.0</span>
+            <span class="gauge-unit">%</span>
+          </div>
+          <div class="gauge-status-bar">
+            <div class="gauge-progress" id="barHumidity" style="width: 57%;"></div>
+          </div>
+          <div class="gauge-footer">
+            <span data-i18n="g_hum_vpd">Canopy Vapor Deficit</span>
+            <span data-i18n="g_hum_safe">Safe (No Fungal Risk)</span>
+          </div>
+        </div>
+
+        <!-- 4. Soil NPK Ratio -->
+        <div class="gauge-card npk">
+          <div class="gauge-header">
+            <span data-i18n="g_npk">Soil N-P-K (Modbus)</span>
+            <span>🧪</span>
+          </div>
+          <div class="gauge-value-wrap">
+            <span class="gauge-value" id="valNPK">78-44-40</span>
+            <span class="gauge-unit">mg/kg</span>
+          </div>
+          <div class="gauge-status-bar">
+            <div class="gauge-progress" style="width: 75%; background:#10b981;"></div>
+          </div>
+          <div class="gauge-footer">
+            <span data-i18n="g_npk_sub">RS485 Multi-Probe</span>
+            <span data-i18n="g_npk_bal">Balanced</span>
+          </div>
+        </div>
+
+        <!-- 5. Soil pH -->
+        <div class="gauge-card ph">
+          <div class="gauge-header">
+            <span data-i18n="g_ph">Soil Reaction (pH)</span>
+            <span>⚗️</span>
+          </div>
+          <div class="gauge-value-wrap">
+            <span class="gauge-value" id="valPH">6.5</span>
+            <span class="gauge-unit">pH</span>
+          </div>
+          <div class="gauge-status-bar">
+            <div class="gauge-progress" id="barPH" style="width: 46%; background:#8b5cf6;"></div>
+          </div>
+          <div class="gauge-footer">
+            <span data-i18n="g_ph_ideal">Ideal: 6.0 - 7.2</span>
+            <span data-i18n="g_ph_opt">Neutral / Optimal</span>
+          </div>
+        </div>
+
+        <!-- 6. Solar Radiation -->
+        <div class="gauge-card solar">
+          <div class="gauge-header">
+            <span data-i18n="g_solar">Solar Irradiance</span>
+            <span>☀️</span>
+          </div>
+          <div class="gauge-value-wrap">
+            <span class="gauge-value" id="valSolar">810</span>
+            <span class="gauge-unit">W/m²</span>
+          </div>
+          <div class="gauge-status-bar">
+            <div class="gauge-progress" id="barSolar" style="width: 68%; background:#f59e0b;"></div>
+          </div>
+          <div class="gauge-footer">
+            <span data-i18n="g_solar_sub">Peak Sun Window</span>
+            <span>ET₀: 4.8 mm/d</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts & Field Nodes Grid -->
+      <div class="grid-2">
+        <!-- Live Chart.js Trend View -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <span>📈</span> <span data-i18n="chart_title">Dynamic Micro-Climate Trend (Soil Moisture vs Temp vs Humidity)</span>
+            </div>
+            <span style="font-size:0.75rem; color:var(--text-muted); font-family:var(--font-mono);" data-i18n="chart_sub">
+              Sampling: 1Hz C-Filtered
+            </span>
+          </div>
+          <div style="height: 280px; position: relative;">
+            <canvas id="telemetryChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Edge Nodes List -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <span>📡</span> <span data-i18n="nodes_title">Connected Field IoT Edge Nodes</span>
+            </div>
+            <span class="badge-ai badge-radar" style="font-size:0.7rem;"><span class="radar-dot"></span> <span data-i18n="nodes_active">3 Nodes Active</span></span>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:0.75rem;">
+            <!-- Node 1 -->
+            <div style="padding:0.75rem; background:var(--bg-surface); border:1px solid var(--border-color); border-radius:8px; display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <div style="font-weight:600; font-size:0.88rem;" data-i18n="node1_name">NODE-ESP32-01 · Zone 1 (Open Crop Field)</div>
+                <div style="font-size:0.74rem; color:var(--text-muted);">MCU: ESP32-WROOM-32D | Firmware: v2.4.1-C++ | Kalman Filtered</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:0.8rem; font-weight:700; color:#10b981; display:inline-flex; align-items:center; gap:.4rem;"><span class="radar-dot"></span> ONLINE (-58 dBm)</div>
+                <div style="font-size:0.72rem; color:var(--text-secondary);">Battery: 96.2%</div>
+              </div>
+            </div>
+
+            <!-- Node 2 -->
+            <div style="padding:0.75rem; background:var(--bg-surface); border:1px solid var(--border-color); border-radius:8px; display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <div style="font-weight:600; font-size:0.88rem;" data-i18n="node2_name">NODE-ESP32-02 · Zone 2 (Greenhouse Tomatoes)</div>
+                <div style="font-size:0.74rem; color:var(--text-muted);">MCU: ESP32-S3-WIFI-BLE | Firmware: v2.4.1-C++ | I2C Bus Active</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:0.8rem; font-weight:700; color:#10b981; display:inline-flex; align-items:center; gap:.4rem;"><span class="radar-dot"></span> ONLINE (-64 dBm)</div>
+                <div style="font-size:0.72rem; color:var(--text-secondary);">Battery: 91.8%</div>
+              </div>
+            </div>
+
+            <!-- Node 3 -->
+            <div style="padding:0.75rem; background:var(--bg-surface); border:1px solid var(--border-color); border-radius:8px; display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <div style="font-weight:600; font-size:0.88rem;" data-i18n="node3_name">NODE-ESP32-03 · Zone 3 (Drip Orchard)</div>
+                <div style="font-size:0.74rem; color:var(--text-muted);">MCU: STM32F401-LoRa | Firmware: v1.8.0-C | Low Power Sleep</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:0.8rem; font-weight:700; color:#10b981; display:inline-flex; align-items:center; gap:.4rem;"><span class="radar-dot"></span> ONLINE (-72 dBm)</div>
+                <div style="font-size:0.72rem; color:var(--text-secondary);">Battery: 88.4%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==============================================================
+         TAB 2: AI Crop Recommendation Engine
+         ============================================================== -->
+    <section class="tab-pane" id="tab-crop">
+      <div class="section-banner">
+        <div class="banner-text">
+          <h2 data-i18n="crop_h">AI Agricultural Decision Intelligence & Crop Recommender</h2>
+          <p data-i18n="crop_p">Machine learning model predicts the optimal, highest-yielding crop based on soil chemistry, moisture, and climate.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Soil & Environment Input Controls -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span>🧪</span> <span data-i18n="crop_params">Soil &amp; Climatic Parameters</span></div>
+            <span style="font-size:0.75rem; color:var(--text-muted);" data-i18n="crop_params_sub">Scan soil/crop or select presets:</span>
+          </div>
+
+          <!-- Scanner Viewport & Compact Dropzone -->
+          <div class="scanner-viewport" id="cropScannerViewport" style="margin-bottom:0.75rem;">
+            <div class="scanner-beam"></div>
+            <div class="scan-bounding-box" id="cropScanBoundingBox"></div>
+            <img id="cropPreviewImg" src="" style="display:none; max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain;" alt="Uploaded Soil or Crop Photo">
+            <div id="cropScanPlaceholder" style="text-align:center;">
+              <img src="assets/brand-logo.jpg" alt="AI Smart Agriculture" style="width:68px; height:68px; border-radius:16px; object-fit:cover; border:1.5px solid rgba(16,185,129,0.55); box-shadow:0 6px 18px rgba(16,185,129,0.35); margin-bottom:0.5rem;"><br>
+              <span style="font-size:0.82rem; color:var(--text-secondary);" data-i18n="crop_target">Soil / Crop Target</span>
+            </div>
+          </div>
+
+          <input type="file" id="cropScanFile" accept="image/*" style="display:none;">
+          <input type="file" id="cropScanCam" accept="image/*" capture="environment" style="display:none;">
+          <div class="upload-dropzone sp-zone" id="cropScanBox" style="padding:0.6rem 0.75rem; margin-bottom:0.85rem; gap:0.2rem;">
+            <div style="font-weight:700; font-size:0.84rem;" data-i18n="crop_scan_title">📸 Scan Soil, Field or Crop</div>
+            <div style="font-size:0.71rem; color:var(--text-muted); margin-bottom:0.2rem;" id="cropScanStatus" data-i18n="crop_scan_sub">
+              Drop image or choose Camera / Upload
+            </div>
+            <div class="sp-btns" style="margin-top:0.15rem; gap:0.45rem;">
+              <button class="btn btn-primary btn-sm" id="cropScanCamBtn" type="button" style="padding:0.34rem 0.65rem; font-size:0.74rem;"><span>📷</span> <span data-i18n="crop_cam">Take Photo</span></button>
+              <button class="btn btn-secondary btn-sm" id="cropScanUploadBtn" type="button" style="padding:0.34rem 0.65rem; font-size:0.74rem;"><span>🖼️</span> <span data-i18n="crop_up">Upload</span></button>
+            </div>
+          </div>
+
+          <!-- Preset Soil Chips -->
+          <div class="preset-chips">
+            <button class="preset-chip active" data-preset="alluvial" data-i18n="preset_alluvial">🌾 Alluvial Lowlands</button>
+            <button class="preset-chip" data-preset="loam" data-i18n="preset_loam">🌾 Semi-Arid Loam</button>
+            <button class="preset-chip" data-preset="black" data-i18n="preset_black">☁️ Black Cotton Soil</button>
+            <button class="preset-chip" data-preset="greenhouse" data-i18n="preset_greenhouse">🍅 Greenhouse Horti-Mix</button>
+          </div>
+
+          <!-- Sliders -->
+          <div class="grid-3" style="margin-bottom:0.75rem;">
+            <div class="form-group">
+              <label class="form-label"><span data-i18n="lbl_n">Nitrogen (N)</span><span class="val-tag" id="inputNVal">90</span></label>
+              <input type="range" class="form-range" id="inputN" min="10" max="180" value="90">
+            </div>
+            <div class="form-group">
+              <label class="form-label"><span data-i18n="lbl_p">Phosphorus (P)</span><span class="val-tag" id="inputPVal">42</span></label>
+              <input type="range" class="form-range" id="inputP" min="10" max="120" value="42">
+            </div>
+            <div class="form-group">
+              <label class="form-label"><span data-i18n="lbl_k">Potassium (K)</span><span class="val-tag" id="inputKVal">40</span></label>
+              <input type="range" class="form-range" id="inputK" min="10" max="120" value="40">
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:0.75rem;">
+            <div class="form-group">
+              <label class="form-label"><span data-i18n="lbl_ph">Soil pH</span><span class="val-tag" id="inputPHVal">6.5</span></label>
+              <input type="range" class="form-range" id="inputPH" min="4.0" max="9.0" step="0.1" value="6.5">
+            </div>
+            <div class="form-group">
+              <label class="form-label"><span data-i18n="lbl_temp">Temperature (°C)</span><span class="val-tag" id="inputTempVal">28</span></label>
+              <input type="range" class="form-range" id="inputTemp" min="10" max="45" value="28">
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:1.25rem;">
+            <div class="form-group">
+              <label class="form-label"><span data-i18n="lbl_hum">Humidity (%)</span><span class="val-tag" id="inputHumidityVal">80</span></label>
+              <input type="range" class="form-range" id="inputHumidity" min="20" max="95" value="80">
+            </div>
+            <div class="form-group">
+              <label class="form-label"><span data-i18n="lbl_rain">Seasonal Rainfall (mm)</span><span class="val-tag" id="inputRainVal">200</span></label>
+              <input type="range" class="form-range" id="inputRain" min="20" max="350" value="200">
+            </div>
+          </div>
+
+          <button class="btn btn-primary" id="runCropModelBtn" style="width: 100%;" data-i18n="btn_run_crop">
+            ⚡ Run ML Crop Recommendation Inference
+          </button>
+        </div>
+
+        <!-- ML Recommendation Outcome Card -->
+        <div class="card" id="cropResultCard">
+          <div class="card-header" style="flex-wrap:wrap; gap:0.5rem;">
+            <div class="card-title"><span>🎯</span> <span data-i18n="crop_res_h">AI Predicted Best Fit Crop</span></div>
+            <div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary btn-sm" id="cropVoiceBtn" style="padding:0.25rem 0.6rem; font-size:0.74rem;" title="Listen to recommendation">🔊 Listen / Suniye</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="cropHealthCardBtn" style="padding:0.25rem 0.6rem; font-size:0.74rem;" title="Download Soil & Crop Health Card">📄 Health Card</button>
+              <span class="badge-ai" id="recCropScore">85.4% Match</span>
+            </div>
+          </div>
+
+          <!-- Primary Recommendation Header -->
+          <div style="display:flex; align-items:center; gap:1.25rem; padding:1.25rem; background:linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(59, 130, 246, 0.05)); border:1px solid rgba(16, 185, 129, 0.3); border-radius:12px; margin-bottom:1rem;">
+            <div id="recCropIcon" style="font-size:3.5rem;">🌾</div>
+            <div style="flex:1;">
+              <div id="recCropCategory" style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--primary); font-weight:700;">Cereal Crop</div>
+              <h3 id="recCropName" style="font-size:1.75rem; font-weight:800; line-height:1.2;">Rice (Paddy)</h3>
+              <p id="recCropSummary" style="font-size:0.82rem; color:var(--text-secondary); margin-top:0.35rem;">
+                Optimal agronomic fit based on soil nitrogen saturation and seasonal moisture profile.
+              </p>
+            </div>
+          </div>
+
+          <!-- Key Agronomic Projections -->
+          <div class="grid-4" style="margin-bottom:1rem;">
+            <div style="background:var(--bg-surface); border:1px solid var(--border-color); padding:0.65rem; border-radius:8px; text-align:center;">
+              <div style="font-size:0.72rem; color:var(--text-muted);" data-i18n="crop_days">Cycle Duration</div>
+              <div id="recCropDays" style="font-size:0.95rem; font-weight:700;">120 Days</div>
+            </div>
+            <div style="background:var(--bg-surface); border:1px solid var(--border-color); padding:0.65rem; border-radius:8px; text-align:center;">
+              <div style="font-size:0.72rem; color:var(--text-muted);" data-i18n="crop_yield">Expected Yield</div>
+              <div id="recCropYield" style="font-size:0.95rem; font-weight:700;">3.8 T/ha</div>
+            </div>
+            <div style="background:var(--bg-surface); border:1px solid var(--border-color); padding:0.65rem; border-radius:8px; text-align:center;">
+              <div style="font-size:0.72rem; color:var(--text-muted);" data-i18n="crop_water">Water Demand</div>
+              <div id="recCropWater" style="font-size:0.95rem; font-weight:700; color:#3b82f6;">High</div>
+            </div>
+            <div style="background:var(--bg-surface); border:1px solid var(--border-color); padding:0.65rem; border-radius:8px; text-align:center;">
+              <div style="font-size:0.72rem; color:var(--text-muted);" data-i18n="crop_rev">Est. Revenue</div>
+              <div id="recCropRevenue" style="font-size:0.95rem; font-weight:700; color:#10b981;">₹48,500 / Acre</div>
+            </div>
+          </div>
+
+          <!-- Macro Nutrients Balance -->
+          <div style="margin-bottom:1rem;">
+            <div style="font-size:0.8rem; font-weight:600; color:var(--text-secondary); margin-bottom:0.4rem;" data-i18n="crop_nutri_h">Nutrient Envelope Analysis:</div>
+            <div id="recNutrientChips" style="display:flex; flex-wrap:wrap; gap:0.5rem;"></div>
+          </div>
+
+          <!-- Fertilizer Dosage Calculator (Acre / Bigha) -->
+          <div id="cropFertilizerBox" style="margin-bottom:1rem; padding:0.75rem; background:var(--bg-surface); border:1px solid var(--border-color); border-radius:10px;"></div>
+
+          <!-- Top Alternatives -->
+          <div>
+            <div style="font-size:0.8rem; font-weight:600; color:var(--text-secondary); margin-bottom:0.5rem;" data-i18n="crop_alt_h">Alternative Crop Options:</div>
+            <div id="cropAlternativesList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==============================================================
+         TAB 3: AI Plant Disease Diagnostics Lab
+         ============================================================== -->
+    <section class="tab-pane" id="tab-disease">
+      <div class="section-banner">
+        <div class="banner-text">
+          <h2>AI Plant Pathology & Disease Diagnostic Scanner</h2>
+          <p>Computer vision & pathology engine identifying crop foliar infections, pathogen taxonomy, and biological/chemical remedies.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Image Upload & Preset Leaf Selector -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span>📷</span> Crop Foliage Scanner</div>
+            <span style="font-size:0.75rem; color:var(--text-muted);" data-i18n="sc_up_pick">Upload or pick sample:</span>
+          </div>
+
+          <!-- Scanner Viewport with Laser Beam Overlay -->
+          <div class="scanner-viewport" id="scannerViewport" style="height:185px; margin-bottom:0.75rem;">
+            <div class="scanner-beam"></div>
+            <div class="scan-bounding-box" id="scanBoundingBox"></div>
+            <img id="leafPreviewImg" src="" style="display:none; max-width:100%; max-height:100%; object-fit:contain;" alt="Uploaded Crop Leaf">
+            <div id="leafPlaceholder" style="text-align:center;">
+              <div id="leafPhIco" style="margin-bottom:0.35rem;">🍅</div>
+              <div id="leafPhTxt" style="font-size:0.85rem; color:var(--text-secondary);" data-i18n="sc_target">Tomato Leaf (Target Specimen)</div>
+            </div>
+          </div>
+
+          <!-- Drag and Drop Upload -->
+          <div class="upload-dropzone" id="diseaseDropzone">
+            <input type="file" id="leafFileInput" accept="image/*" style="display:none;">
+            <div class="dropzone-icon">📁</div>
+            <div style="font-weight:600; font-size:0.9rem;">Click or Drag Leaf Image to Inspect</div>
+            <div style="font-size:0.75rem; color:var(--text-muted); margin-top:0.25rem;">Supports JPG, PNG, WEBP (Camera or Field Sample)</div>
+          </div>
+
+          <!-- Sample Leaves Gallery -->
+          <div style="margin-top:1rem;">
+            <div style="font-size:0.8rem; font-weight:600; color:var(--text-secondary); margin-bottom:0.5rem;" data-i18n="sc_samples">Sample Pathological Specimens:</div>
+            <div class="sample-leaf-grid">
+              <div class="sample-leaf-card active" data-code="TOM-EB-01">
+                <div class="icon">🍅</div>
+                <div class="title" data-i18n="samp_eb">Early Blight</div>
+                <div class="crop" data-i18n="crop_tomato">Tomato</div>
+              </div>
+              <div class="sample-leaf-card" data-code="POT-LB-02">
+                <div class="icon">🥔</div>
+                <div class="title" data-i18n="samp_lb">Late Blight</div>
+                <div class="crop" data-i18n="crop_potato">Potato</div>
+              </div>
+              <div class="sample-leaf-card" data-code="RIC-BL-03">
+                <div class="icon">🌾</div>
+                <div class="title" data-i18n="samp_blast">Leaf Blast</div>
+                <div class="crop" data-i18n="crop_rice">Rice</div>
+              </div>
+              <div class="sample-leaf-card" data-code="CRN-NL-04">
+                <div class="icon">🌽</div>
+                <div class="title" data-i18n="samp_nlb">Leaf Blight</div>
+                <div class="crop" data-i18n="crop_maize">Maize</div>
+              </div>
+              <div class="sample-leaf-card" data-code="APP-SC-05">
+                <div class="icon">🍎</div>
+                <div class="title" data-i18n="samp_scab">Apple Scab</div>
+                <div class="crop" data-i18n="crop_apple">Apple</div>
+              </div>
+              <div class="sample-leaf-card" data-code="PLT-HL-00">
+                <div class="icon">🌿</div>
+                <div class="title" data-i18n="samp_healthy">Healthy Leaf</div>
+                <div class="crop" data-i18n="crop_univ">Universal</div>
+              </div>
+              <div class="sample-leaf-card" data-code="MAN-AN-06">
+                <div class="icon">🥭</div>
+                <div class="title">Anthracnose</div>
+                <div class="crop">Mango</div>
+              </div>
+              <div class="sample-leaf-card" data-code="BAN-SG-07">
+                <div class="icon">🍌</div>
+                <div class="title">Leaf Spot</div>
+                <div class="crop">Banana</div>
+              </div>
+              <div class="sample-leaf-card" data-code="ONI-PB-08">
+                <div class="icon">🧅</div>
+                <div class="title">Purple Blotch</div>
+                <div class="crop">Onion</div>
+              </div>
+              <div class="sample-leaf-card" data-code="CAR-LB-09">
+                <div class="icon">🥕</div>
+                <div class="title">Leaf Blight</div>
+                <div class="crop">Carrot</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pathology Diagnostic & Countermeasures -->
+        <div class="card">
+          <div class="card-header" style="flex-wrap:wrap; gap:0.5rem;">
+            <div class="card-title"><span>🔬</span> Diagnostic Findings & Prescription</div>
+            <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary btn-sm" id="diagVoiceBtn" style="padding:0.25rem 0.6rem; font-size:0.74rem;" title="Listen to diagnosis">🔊 Listen / Suniye</button>
+              <span class="badge-ai" id="diagConfidence">96.2% Confidence</span>
+            </div>
+          </div>
+
+          <div style="margin-bottom:1rem; padding:1rem; background:var(--bg-surface); border:1px solid var(--border-color); border-radius:10px;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:0.5rem;">
+              <div>
+                <h3 id="diagDiseaseName" style="font-size:1.3rem; font-weight:700;">Tomato Early Blight</h3>
+                <div style="font-size:0.8rem; color:var(--text-secondary);"><span data-i18n="dis_aff">Affected Crop:</span> <strong id="diagCropName">Tomato</strong></div>
+              </div>
+              <div style="text-align:right;">
+                <span id="diagSeverity" style="font-size:0.8rem; font-weight:700; color:#f59e0b; padding:0.2rem 0.5rem; background:rgba(245,158,11,0.1); border-radius:4px;">
+                  Moderate
+                </span>
+              </div>
+            </div>
+            <div style="font-size:0.78rem; color:var(--text-muted);">
+              <strong data-i18n="dis_path">Pathogen:</strong> <span id="diagPathogen">Fungal (Alternaria solani)</span>
+            </div>
+            <div style="font-size:0.82rem; margin-top:0.5rem; line-height:1.4;" id="diagSymptoms">
+              Concentric dark rings (target board spots) on lower leaves, surrounded by yellow chlorotic halo.
+            </div>
+          </div>
+
+          <!-- Countermeasures Tabs -->
+          <div style="display:flex; gap:0.5rem; margin-bottom:1rem;">
+            <button class="btn btn-primary btn-sm" id="tabBtnOrganic">🌿 Organic / Bio-Control</button>
+            <button class="btn btn-secondary btn-sm" id="tabBtnChemical">🧪 Chemical Treatment</button>
+          </div>
+
+          <div id="paneOrganic" style="font-size:0.85rem; padding:0.85rem; background:rgba(16,185,129,0.08); border:1px solid rgba(16,185,129,0.25); border-radius:8px; margin-bottom:1rem;">
+            <div id="diagOrganic"></div>
+          </div>
+
+          <div id="paneChemical" style="display:none; font-size:0.85rem; padding:0.85rem; background:rgba(239,68,68,0.08); border:1px solid rgba(239,68,68,0.25); border-radius:8px; margin-bottom:1rem;">
+            <div id="diagChemical"></div>
+          </div>
+
+          <div style="padding:0.75rem; background:var(--bg-surface); border:1px solid var(--border-color); border-radius:8px;">
+            <div style="font-size:0.78rem; font-weight:600; color:var(--text-secondary); margin-bottom:0.25rem;" data-i18n="dis_prev_h">
+              🛡️ Preventive Cultural Practice:
+            </div>
+            <p id="diagPreventive" style="font-size:0.8rem; color:var(--text-muted); line-height:1.4;"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==============================================================
+         TAB 4: Smart Automated Irrigation & Weather
+         ============================================================== -->
+    <section class="tab-pane" id="tab-irrigation">
+      <div class="section-banner">
+        <div class="banner-text">
+          <h2 data-i18n="irr_h">Precision Automated Irrigation & Evapotranspiration Control</h2>
+          <p data-i18n="irr_p">Closed-loop moisture threshold switching, solenoid actuator telemetry, and micro-climate ET₀ tracking.</p>
+        </div>
+      </div>
+
+      <!-- Auto Irrigation Master Armed Switch -->
+      <div class="card" id="autoIrrigationCard" style="margin-bottom:1.25rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem;">
+        <div style="display:flex; align-items:center; gap:1rem; flex:1 1 280px;">
+          <label class="switch">
+            <input type="checkbox" id="autoIrrigationSwitch" checked>
+            <span class="slider"></span>
+          </label>
+          <div>
+            <div style="font-weight:700; font-size:1rem;" data-i18n="irr_auto_h">AI Autonomous Irrigation Mode</div>
+            <div style="font-size:0.8rem; color:var(--text-secondary);" id="irrAutoSubText">
+              Automatically triggers solenoid relays when root zone moisture drops &lt; <strong id="irrSubThreshold">32%</strong>
+            </div>
+          </div>
+        </div>
+        <div class="irr-threshold-ctrl">
+          <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.78rem; margin-bottom:0.25rem;">
+            <span style="color:var(--text-secondary); font-weight:600;">🎚️ Moisture Threshold</span>
+            <strong id="thresholdValLabel" style="color:#10b981; font-family:var(--font-mono);">32%</strong>
+          </div>
+          <input type="range" id="moistureThresholdSlider" class="irr-range-slider" min="20" max="55" step="1" value="32">
+          <div style="display:flex; justify-content:space-between; font-size:0.68rem; color:var(--text-muted); margin-top:0.15rem;">
+            <span>20% (Dry)</span><span>35%</span><span>55% (Wet)</span>
+          </div>
+        </div>
+        <div id="autoStatusTag" style="font-weight:700; font-size:0.88rem; color:#10b981; font-family:var(--font-mono);">
+          ACTIVE (Threshold 32%)
+        </div>
+      </div>
+
+      <!-- Weather & Irrigation Smart Sync Banner -->
+      <div id="irrWeatherSyncBanner" class="irr-sync-banner">
+        <span>🌤️ Weather Synced · Waiting for live ET₀ &amp; Rain telemetry…</span>
+      </div>
+
+      <!-- 3-Zone Valve Control Cards -->
+      <div class="grid-3" style="margin-bottom:1.5rem;">
+        <!-- Zone 1 -->
+        <div class="valve-card" id="valveCard1">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:0.75rem;">
+            <div>
+              <div style="font-size:0.75rem; text-transform:uppercase; color:var(--primary); font-weight:700;" data-i18n="valve_1">Valve #1</div>
+              <h3 style="font-size:1.1rem; font-weight:700;" data-i18n="z1_h">Zone 1: Open Field</h3>
+              <div style="font-size:0.76rem; color:var(--text-muted);" data-i18n="z1_p">Wheat & Rice Sector (12 Acres)</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="valveSwitch1">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="valve-moist-row">
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.78rem; margin-bottom:0.28rem;">
+              <span style="color:var(--text-secondary);">💧 Soil Moisture</span>
+              <span class="valve-moist-badge" id="valveMoistBadge1">33.4%</span>
+            </div>
+            <div class="valve-moist-track"><div class="valve-moist-fill" id="valveMoistBar1" style="width:33.4%;"></div></div>
+          </div>
+          <div class="valve-flow-animation"></div>
+          <div style="display:flex; justify-content:space-between; font-size:0.82rem; margin-top:0.5rem;">
+            <span id="valveStatus1"><span style="color:var(--text-muted);" data-i18n="v_standby">● STANDBY (Closed)</span></span>
+            <span><span data-i18n="v_used">Used Today:</span> <strong id="valveLiters1">460 L</strong></span>
+          </div>
+          <div class="valve-need-row" id="valveNeed1">🌱 Today's Need: Calculating from ET₀…</div>
+          <div class="valve-timer-row" id="valveTimerBox1">
+            <div class="valve-timer-pills">
+              <span style="font-size:0.72rem; color:var(--text-muted); font-weight:600;">⏱️ Auto-Off:</span>
+              <button type="button" class="timer-pill" data-zone="1" data-mins="15">15m</button>
+              <button type="button" class="timer-pill active" data-zone="1" data-mins="30">30m</button>
+              <button type="button" class="timer-pill" data-zone="1" data-mins="60">60m</button>
+            </div>
+            <span class="valve-countdown" id="valveCountdown1">Standby</span>
+          </div>
+        </div>
+
+        <!-- Zone 2 -->
+        <div class="valve-card" id="valveCard2">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:0.75rem;">
+            <div>
+              <div style="font-size:0.75rem; text-transform:uppercase; color:var(--primary); font-weight:700;" data-i18n="valve_2">Valve #2</div>
+              <h3 style="font-size:1.1rem; font-weight:700;" data-i18n="z2_h">Zone 2: Greenhouse</h3>
+              <div style="font-size:0.76rem; color:var(--text-muted);" data-i18n="z2_p">Hydroponic Tomato Canopy (2 Acres)</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="valveSwitch2">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="valve-moist-row">
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.78rem; margin-bottom:0.28rem;">
+              <span style="color:var(--text-secondary);">💧 Soil Moisture</span>
+              <span class="valve-moist-badge" id="valveMoistBadge2">39.9%</span>
+            </div>
+            <div class="valve-moist-track"><div class="valve-moist-fill" id="valveMoistBar2" style="width:39.9%;"></div></div>
+          </div>
+          <div class="valve-flow-animation"></div>
+          <div style="display:flex; justify-content:space-between; font-size:0.82rem; margin-top:0.5rem;">
+            <span id="valveStatus2"><span style="color:var(--text-muted);" data-i18n="v_standby">● STANDBY (Closed)</span></span>
+            <span><span data-i18n="v_used">Used Today:</span> <strong id="valveLiters2">180 L</strong></span>
+          </div>
+          <div class="valve-need-row" id="valveNeed2">🌱 Today's Need: Calculating from ET₀…</div>
+          <div class="valve-timer-row" id="valveTimerBox2">
+            <div class="valve-timer-pills">
+              <span style="font-size:0.72rem; color:var(--text-muted); font-weight:600;">⏱️ Auto-Off:</span>
+              <button type="button" class="timer-pill" data-zone="2" data-mins="15">15m</button>
+              <button type="button" class="timer-pill active" data-zone="2" data-mins="30">30m</button>
+              <button type="button" class="timer-pill" data-zone="2" data-mins="60">60m</button>
+            </div>
+            <span class="valve-countdown" id="valveCountdown2">Standby</span>
+          </div>
+        </div>
+
+        <!-- Zone 3 -->
+        <div class="valve-card" id="valveCard3">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:0.75rem;">
+            <div>
+              <div style="font-size:0.75rem; text-transform:uppercase; color:var(--primary); font-weight:700;" data-i18n="valve_3">Valve #3</div>
+              <h3 style="font-size:1.1rem; font-weight:700;" data-i18n="z3_h">Zone 3: Drip Orchard</h3>
+              <div style="font-size:0.76rem; color:var(--text-muted);" data-i18n="z3_p">Citrus & Fruit Trees (5 Acres)</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="valveSwitch3">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="valve-moist-row">
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.78rem; margin-bottom:0.28rem;">
+              <span style="color:var(--text-secondary);">💧 Soil Moisture</span>
+              <span class="valve-moist-badge" id="valveMoistBadge3">31.2%</span>
+            </div>
+            <div class="valve-moist-track"><div class="valve-moist-fill" id="valveMoistBar3" style="width:31.2%;"></div></div>
+          </div>
+          <div class="valve-flow-animation"></div>
+          <div style="display:flex; justify-content:space-between; font-size:0.82rem; margin-top:0.5rem;">
+            <span id="valveStatus3"><span style="color:var(--text-muted);" data-i18n="v_standby">● STANDBY (Closed)</span></span>
+            <span><span data-i18n="v_used">Used Today:</span> <strong id="valveLiters3">290 L</strong></span>
+          </div>
+          <div class="valve-need-row" id="valveNeed3">🌱 Today's Need: Calculating from ET₀…</div>
+          <div class="valve-timer-row" id="valveTimerBox3">
+            <div class="valve-timer-pills">
+              <span style="font-size:0.72rem; color:var(--text-muted); font-weight:600;">⏱️ Auto-Off:</span>
+              <button type="button" class="timer-pill" data-zone="3" data-mins="15">15m</button>
+              <button type="button" class="timer-pill active" data-zone="3" data-mins="30">30m</button>
+              <button type="button" class="timer-pill" data-zone="3" data-mins="60">60m</button>
+            </div>
+            <span class="valve-countdown" id="valveCountdown3">Standby</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Satellite Weather & Evapotranspiration Forecast -->
+      <div class="card" id="liveWeatherCard">
+        <div class="card-header" style="flex-wrap:wrap; gap:0.6rem;">
+          <div style="display:flex; align-items:center; gap:0.6rem;">
+            <div class="card-title" style="margin:0;"><span>🌤️</span> <span data-i18n="wx_h">Live Satellite Weather & Agro-Meteorology</span></div>
+            <span id="weatherLiveBadge" style="display:inline-flex; align-items:center; gap:0.35rem; background:rgba(239,68,68,0.15); color:#ef4444; border:1px solid rgba(239,68,68,0.3); font-size:0.7rem; font-weight:800; padding:0.15rem 0.5rem; border-radius:99px;">
+              <span style="width:7px; height:7px; border-radius:50%; background:#ef4444; display:inline-block;"></span> LIVE
+            </span>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap; font-size:0.75rem;">
+            <span id="weatherStationLabel" style="color:var(--text-muted); font-weight:600; margin-right:0.3rem;">Station: Detecting location...</span>
+            <button class="btn btn-secondary btn-sm" id="btnWeatherGPS" title="Use Browser Live GPS" style="font-size:0.72rem; padding:0.2rem 0.5rem; gap:0.25rem;" data-i18n="wx_myloc">
+              📍 My Location
+            </button>
+            <div style="display:inline-flex; gap:0.2rem;">
+              <button class="btn btn-secondary btn-sm" data-city="Delhi" style="font-size:0.7rem; padding:0.2rem 0.4rem;">Delhi</button>
+              <button class="btn btn-secondary btn-sm" data-city="Karnal" style="font-size:0.7rem; padding:0.2rem 0.4rem;">Karnal</button>
+              <button class="btn btn-secondary btn-sm" data-city="Nashik" style="font-size:0.7rem; padding:0.2rem 0.4rem;">Nashik</button>
+              <button class="btn btn-secondary btn-sm" data-city="Indore" style="font-size:0.7rem; padding:0.2rem 0.4rem;">Indore</button>
+            </div>
+            <div style="display:inline-flex; align-items:center; gap:0.2rem;">
+              <input type="text" id="weatherCityInput" class="form-control" placeholder="Search city..." data-i18n-placeholder="wx_search_ph" style="font-size:0.72rem; padding:0.2rem 0.45rem; width:110px; height:auto;">
+              <button class="btn btn-primary btn-sm" id="btnWeatherSearch" style="font-size:0.72rem; padding:0.2rem 0.45rem;" data-i18n="wx_go">Go</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Current Conditions Summary Banner -->
+        <div id="weatherCurrentBanner" style="padding:1rem 1.25rem; background:linear-gradient(135deg, rgba(16,185,129,0.08), rgba(59,130,246,0.08)); border-bottom:1px solid var(--border-color); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+          <!-- Dynamically populated by LiveWeather -->
+        </div>
+
+        <div style="padding:1rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+            <span style="font-size:0.85rem; font-weight:700; color:var(--text-secondary);" data-i18n="wx_5day">📅 5-Day Precision Agro & Evapotranspiration Forecast</span>
+            <span id="weatherLastUpdated" style="font-size:0.72rem; color:var(--text-muted);">Updated: Just now</span>
+          </div>
+          <div class="grid-5" id="weatherForecastGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:0.75rem;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==============================================================
+         TAB 5: Farm Marketplace
+         ============================================================== -->
+    <section class="tab-pane" id="tab-market">
+      <div class="mk-head">
+        <div>
+          <h2>🛒 Farm Marketplace</h2>
+          <p>Buy fresh produce straight from farms, or sell your own harvest.</p>
+        </div>
+        <div style="display:flex; gap:0.6rem; align-items:center; flex-wrap:wrap;">
+          <button class="btn btn-secondary" id="mkCartBtn" style="gap:0.4rem; font-weight:700;">
+            🛒 <span data-i18n="mk_cart">Cart</span> (<span id="mkCartCount" style="background:var(--primary); color:white; padding:0.1rem 0.45rem; border-radius:99px; font-size:0.75rem; font-weight:700;">0</span>)
+          </button>
+          <button class="btn btn-primary" id="mkSellBtn">＋ Sell Your Produce</button>
+        </div>
+      </div>
+      <div class="mk-tools">
+        <input class="form-control" id="mkSearch" placeholder="Search crop, farm or place…">
+        <div id="mkChips" class="mk-chips"></div>
+      </div>
+      <div id="mkGrid" class="mk-grid"></div>
+    </section>
+
+    <!-- ==============================================================
+         TAB 6: User Order History & Live Order Tracking
+         ============================================================== -->
+    <section class="tab-pane" id="tab-orders">
+      <div id="userOrdersRoot"></div>
+    </section>
+  </main>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- User Login & Signup Modal -->
+  <div class="modal-backdrop" id="authModal" style="display:none;">
+    <div class="auth-modal-card">
+      <div class="auth-modal-header">
+        <div style="display:flex; align-items:center; gap:0.65rem;">
+          <span class="auth-head-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>
+          </span>
+          <h3 id="authModalTitle" style="font-size:1.12rem; font-weight:700;" data-i18n="auth_modal_signin">Sign In to Smart Agro-Tech</h3>
+        </div>
+        <button class="icon-btn" id="closeAuthModalBtn" aria-label="Close">&times;</button>
+      </div>
+
+      <!-- Auth Tabs: Login vs Register -->
+      <div class="auth-tab-switch">
+        <button class="auth-switch-btn active" id="switchLoginBtn" data-i18n="auth_signin">Sign In</button>
+        <button class="auth-switch-btn" id="switchRegisterBtn" data-i18n="auth_modal_reg">Create Account</button>
+      </div>
+
+      <!-- Sign In Form -->
+      <form id="loginForm" class="auth-form">
+        <div class="form-group">
+          <label class="form-label" data-i18n="auth_email">Email Address</label>
+          <div class="auth-inp-wrap">
+            <span class="auth-inp-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </span>
+            <input type="email" class="form-control" id="loginEmail" placeholder="you@example.com" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="auth_pw">Password</label>
+          <div class="auth-inp-wrap">
+            <span class="auth-inp-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </span>
+            <input type="password" class="form-control" id="loginPassword" placeholder="••••••••" required style="padding-right:2.5rem;">
+            <button type="button" class="auth-eye-btn" id="loginPwToggleBtn" title="Show / Hide Password" aria-label="Show password">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; font-size:0.8rem;">
+          <label style="display:flex; align-items:center; gap:0.4rem; cursor:pointer;">
+            <input type="checkbox" id="rememberMe" checked> <span data-i18n="auth_remember">Remember session</span>
+          </label>
+        </div>
+        <div id="authLoginErr" class="auth-err-box" role="alert" style="display:none;"></div>
+        <button type="submit" class="btn btn-primary auth-submit-glow" style="width:100%; padding:0.72rem;" id="submitLoginBtn">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" x2="3" y1="12" y2="12"/></svg>
+          <span data-i18n="auth_signin">Sign In</span>
+        </button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" class="auth-form" style="display:none;">
+        <div class="grid-2 auth-reg-grid">
+          <div class="form-group">
+            <label class="form-label" data-i18n="auth_fullname">Full Name *</label>
+            <div class="auth-inp-wrap">
+              <span class="auth-inp-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </span>
+              <input type="text" class="form-control" id="regFullName" placeholder="Yogesh Verma" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="auth_phone">Phone Number</label>
+            <div class="auth-inp-wrap">
+              <span class="auth-inp-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              <input type="tel" class="form-control" id="regPhone" placeholder="+91 98xxx xxxxx">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" data-i18n="auth_email_req">Email Address *</label>
+          <div class="auth-inp-wrap">
+            <span class="auth-inp-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </span>
+            <input type="email" class="form-control" id="regEmail" placeholder="you@example.com" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label"><span data-i18n="auth_acct_type">Account Type</span><span style="font-size:0.7rem; color:var(--text-muted); font-weight:500;" data-i18n="auth_acct_sub">Choose how you use AgroTech</span></label>
+          <input type="hidden" id="regRole" value="Customer / Buyer">
+          <div class="auth-role-grid" id="regRoleCards">
+            <button type="button" class="auth-role-card active" data-role="Customer / Buyer">
+              <span class="arc-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              </span>
+              <span class="arc-txt">
+                <strong data-i18n="auth_buyer">Buyer / Customer</strong>
+                <small data-i18n="auth_buyer_sub">Order fresh produce</small>
+              </span>
+            </button>
+            <button type="button" class="auth-role-card" data-role="Farmer / Seller">
+              <span class="arc-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+              </span>
+              <span class="arc-txt">
+                <strong data-i18n="auth_farmer">Farmer / Seller</strong>
+                <small data-i18n="auth_farmer_sub">Sell crops &amp; manage farm</small>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label"><span id="regFarmLabel" data-i18n="auth_farm_lbl">Delivery City / Farm Name</span><span style="font-size:0.7rem; color:var(--text-muted); font-weight:500;" data-i18n="auth_opt">Optional</span></label>
+          <div class="auth-inp-wrap">
+            <span class="auth-inp-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            </span>
+            <input type="text" class="form-control" id="regFarmName" placeholder="e.g. Sonipat / GreenHorizon Sector 4">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">
+            <span data-i18n="auth_create_pw">Create Password *</span>
+            <span id="regPwStrengthLabel" style="font-size:0.7rem; font-weight:700; color:var(--text-muted);" data-i18n="auth_min6">Min. 6 chars</span>
+          </label>
+          <div class="auth-inp-wrap">
+            <span class="auth-inp-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </span>
+            <input type="password" class="form-control" id="regPassword" placeholder="••••••••" minlength="6" required style="padding-right:2.5rem;">
+            <button type="button" class="auth-eye-btn" id="regPwToggleBtn" title="Show / Hide Password" aria-label="Show password">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <div class="auth-pw-meter"><div class="auth-pw-fill" id="regPwStrengthFill"></div></div>
+        </div>
+
+        <div id="authRegErr" class="auth-err-box" role="alert" style="display:none;"></div>
+        <button type="submit" class="btn btn-primary auth-submit-glow" style="width:100%; padding:0.72rem;" id="submitRegisterBtn">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg>
+          <span data-i18n="auth_create_btn">Create Farm Account</span>
+        </button>
+        <div class="auth-switch-hint">
+          <span data-i18n="auth_have_acct">Already have an account?</span> <button type="button" id="authGoLoginLink" data-i18n="auth_signin">Sign In</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Application Scripts -->
+  <script src="js/i18n.js?v=52"></script>
+  <script src="js/export_utils.js?v=49"></script>
+  <script src="js/app.js?v=49"></script>
+  <script src="js/auth.js?v=49"></script>
+  <script src="js/activity.js?v=49"></script>
+  <script src="js/iot_monitor.js?v=48"></script>
+  <script src="js/ai_crop_engine.js?v=38"></script>
+  <script src="js/scanner_plus.js?v=35"></script>
+  <script src="js/particles.js?v=30"></script>
+  <script src="js/irrigation_ctrl.js?v=18"></script>
+  <script src="js/live_weather.js?v=8"></script>
+  <script src="js/login_log.js?v=49"></script>
+  <script src="js/market.js?v=50"></script>
+  <script src="js/delivery.js?v=51"></script>
+</body>
+</html>
