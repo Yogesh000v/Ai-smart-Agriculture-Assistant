@@ -750,7 +750,7 @@ const Market = {
   need(action) {
     if (this.isBuyerSignedIn()) return true;
     this.pending = action;
-    const msg = 'Kharidne ke liye pehle apne account mein login karein!';
+    const msg = 'Please sign in to your account first to buy or place an order.';
     if (window.App?.toast) App.toast(msg, 'error');
     else alert(msg);
     const m = document.getElementById('mkModal');
